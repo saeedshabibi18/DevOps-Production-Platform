@@ -10,7 +10,7 @@ and observability — built from scratch.
 
 ## 🏗️ Architecture Overview
 
-Developer pushes code
+Developer pushes codegit 
 ↓
 GitHub Actions CI/CD (Coming Day 3)
 ↓
@@ -186,25 +186,3 @@ kubectl port-forward service/api-service 5000:5000 -n devops-platform
 > ⭐ Star this repo if you find it useful!
 > 🔔 Watch for daily updates as this platform grows!
 
-Now initialize and push:
-
-bash
-cd /d/vs\ code/devops-production-platform
-
-# Initialize git
-git init
-
-# Add README
-# Create README.md and paste the content above
-
-# Stage everything
-git add .
-
-# First commit
-git commit -m "initial: day1 flask api + day2 kubernetes manifests"
-
-# Add remote
-git remote add origin https://github.com/saeedshabihi18/devops-production-platform.git
-
-# Push
-git push -u origin main
