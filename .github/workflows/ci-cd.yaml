@@ -143,3 +143,5 @@ jobs:
           git commit -m "ci: update image tag to ${{ env.DOCKER_TAG }}" || echo "No changes to commit"
 
           git push
+
+          
