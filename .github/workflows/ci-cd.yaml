@@ -6,15 +6,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  Permissions:
-    contents: write
+Permissions:
+  contents: write
 
 env:
   DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/products-api
   DOCKER_TAG: ${{ github.sha }}
-
-permissions:
-  contents: write
 
 jobs:
 
