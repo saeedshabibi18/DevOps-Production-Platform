@@ -1,10 +1,13 @@
 name: DevOps Platform CI/CD Pipeline
 
 on:
+  
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  Permissions:
+    contents: write
 
 env:
   DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/products-api
@@ -118,7 +121,7 @@ jobs:
           echo "Image built and pushed successfully!"
           echo "Image: ${{ env.DOCKER_IMAGE }}:${{ env.DOCKER_TAG }}"
 
-  # Job 3 - Update Kubernetes
+  # Job 3 - Update Kubernetes Manifest
   deploy:
     name: Update Kubernetes Deployment
     runs-on: ubuntu-latest
@@ -128,21 +131,19 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Update deployment image tag
+      - name: Update image tag in deployment
         run: |
-          sed -i "s|${{ env.DOCKER_IMAGE }}:latest|${{ env.DOCKER_IMAGE }}:${{ env.DOCKER_TAG }}|g" k8s/api-deployment.yaml
+          sed -i "s|shabibi22/products-api:.*|shabibi22/products-api:${{ github.sha }}|g" K8s/api-deployment.yaml
+          cat K8s/api-deployment.yaml | grep image
 
-      - name: Commit updated deployment
+      - name: Commit updated manifest
         run: |
           git config --global user.email "saeed.a.shabibi@gmail.com"
           git config --global user.name "Saeed Shabibi"
-
-          git add k8s/api-deployment.yaml
-
-          git commit -m "ci: update image tag to ${{ env.DOCKER_TAG }}" || echo "No changes to commit"
-
+          git add K8s/api-deployment.yaml
+          git diff --staged --quiet || git commit -m "ci: update image to ${{ github.sha }}"
           git push
 
-
-          
